@@ -60,7 +60,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
 .lv.boss{background:linear-gradient(180deg,#ffd6e6,#ff5c8a);box-shadow:0 4px 0 #a8244d;color:#3a0014}
 /* shop */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.item{border-radius:18px;background:rgba(255,255,255,.06);border:2px solid transparent;padding:8px 6px;cursor:pointer;font-weight:700;font-size:12px}
+.item{font-family:inherit;color:inherit;border-radius:18px;background:rgba(255,255,255,.06);border:2px solid transparent;padding:8px 6px;cursor:pointer;font-weight:700;font-size:12px}
 .item.eq{border-color:var(--acc)}
 .item canvas{width:100%;aspect-ratio:1;border-radius:12px;display:block;margin-bottom:6px;background:rgba(0,0,0,.25)}
 .price{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;margin-top:3px}.price .coin{width:15px;height:15px}
@@ -108,6 +108,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
 .cfly{position:fixed;left:0;top:0;z-index:31;pointer-events:none;width:24px;height:24px}
 .tut .how{line-height:1.6}
 @media (prefers-reduced-motion:reduce){.btn::after,.sparks,.logo{animation:none!important}}
+button:focus-visible{outline:3px solid #ffd86a;outline-offset:2px}
 </style></head><body>
 <script>/* ZG kit v2 — the shared game shell for all ten arcade games.
    Loop, input, audio (synth sfx + generative music), particles, and the whole meta game:
@@ -437,7 +438,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
   }
   function shop() {
     const sk = G.skins || [];
-    const items = sk.map((s) => { const own = P.owned.includes(s.id), eq = P.skin === s.id; return `<div class="item ${eq ? 'eq' : ''}" data-a="skin:${s.id}"><canvas width="160" height="160" data-skin="${s.id}"></canvas>${s.name}<div class="price">${own ? (eq ? '✓ Equipped' : 'Owned') : `<span class="coin"></span>${s.price}`}</div></div>`; }).join('');
+    const items = sk.map((s) => { const own = P.owned.includes(s.id), eq = P.skin === s.id; return `<button type="button" class="item ${eq ? 'eq' : ''}" data-a="skin:${s.id}"><canvas width="160" height="160" data-skin="${s.id}"></canvas>${s.name}<div class="price">${own ? (eq ? '✓ Equipped' : 'Owned') : `<span class="coin"></span>${s.price}`}</div></button>`; }).join('');
     const N = window.GN || {};
     show(`${barHTML()}<div class="panel" style="margin-top:40px"><div class="ptitle">Shop</div><div class="grid">${items}</div>
       ${N.rewarded ? `<div style="height:12px"></div><button class="btn ad sm" data-a="freecoins">▶ Watch a video: +100 coins</button>` : ''}
@@ -854,7 +855,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
   }
 
   const game = {
-    key: 'wind', title: 'Wind<br>keeper', subtitle: 'You are the wind', brand: 'MYTHIC ARCADE',
+    key: 'wind', title: 'Wind<br>keeper', subtitle: 'You are the wind', brand: 'STORYTAKEFLOW',
     howto: 'You don’t control the lantern spirit: you control the wind. Swipe anywhere to blow the air in that direction and carry the lantern up through the cavern. Collect crystals, keep clear of the thorny walls and blow the moths away from the flame.',
     theme: { scrim: 'rgba(4,12,18,.6)', bg: '#0d1b2a', acc: '#ffcf6a', 'acc-d': '#a6792a', btnink: '#1a0f00', ink: '#fff' },
     fmt: (v) => v,
@@ -957,7 +958,6 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
       }
     },
   };
-  window.__zgDebug = () => ({ pl: { x: pl.x, y: pl.y - camY, vx: pl.vx, vy: pl.vy }, l: wall(pl.y - K.H * 0.2, 0), r: wall(pl.y - K.H * 0.2, 1), score, flame });
   window.__zgIcon = (c, S) => {
     const g = c.createLinearGradient(0, 0, 0, S); g.addColorStop(0, '#0b2230'); g.addColorStop(1, '#06121a'); c.fillStyle = g; c.fillRect(0, 0, S, S);
     c.strokeStyle = 'rgba(200,255,240,.5)'; c.lineWidth = S * 0.012; c.lineCap = 'round';
